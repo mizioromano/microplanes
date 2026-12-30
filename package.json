@@ -1,0 +1,7 @@
+{
+  "name": "microplanes",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2022 --outfile=main.js" },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
+}

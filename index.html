@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MicroPlanes web</title>
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:#1b241d;color:#f1efe4;font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+  canvas{position:fixed;inset:0;display:none!important}
+  .playing canvas{display:block!important}.playing main{display:none}
+  main{max-width:820px;margin:0 auto;padding:6vh 24px 48px}
+  h1{font-size:clamp(40px,8vw,72px);line-height:1;margin:0 0 14px;letter-spacing:-.02em}
+  p{font-size:19px;line-height:1.5;max-width:60ch;margin:0 0 14px}
+  .buttons{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 14px}
+  button{border:0;border-radius:10px;padding:18px 28px;font:700 20px system-ui,sans-serif;cursor:pointer;background:#ffd35a;color:#1b1a10}
+  button.second{background:#3a4a3d;color:#f1efe4}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button:focus-visible{outline:3px solid #7dff8a;outline-offset:3px}
+  #status{color:#bfe3c2;min-height:3em}
+  table{border-collapse:collapse;width:100%;font-size:17px;margin-top:12px}
+  th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #3a4a3d;vertical-align:top}
+  th{color:#ffd35a}
+  .keys{color:#b9c2b6;font-size:16px;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1>MicroPlanes</h1>
+  <p>Una battaglia in miniatura nella tua stanza: 5 ondate di bunker, radar, contraerea e carri. Hai 5 vite.</p>
+  <div class="buttons">
+    <button id="ar" disabled>Gioca nella stanza</button>
+    <button id="demo" class="second">Prova con la tastiera</button>
+  </div>
+  <p id="status" role="status">Controllo il visore...</p>
+  <table>
+    <tr><th>Controller</th><th>Aereo</th><th>Carro</th></tr>
+    <tr><td>B</td><td><b>prendi il carro verde</b></td><td><b>torna sull’aereo</b></td></tr>
+    <tr><td>Levetta destra</td><td>vira; indietro sale, avanti scende</td><td>torretta e cannone</td></tr>
+    <tr><td>Levetta sinistra</td><td>velocità</td><td>guida</td></tr>
+    <tr><td>Grilletto destro</td><td>spara</td><td>spara</td></tr>
+    <tr><td>Grip destro</td><td>bomba</td><td></td></tr>
+    <tr><td>X</td><td>volo inclinando il controller destro</td><td></td></tr>
+    <tr><td>A</td><td>rilancia; a fine partita ricomincia</td><td>a fine partita ricomincia</td></tr>
+    <tr><td>Y</td><td>mostra le superfici della stanza</td><td>uguale</td></tr>
+  </table>
+  <p class="keys">Con la tastiera: frecce e WASD come le due levette, Spazio spara, N bomba, B cambia veicolo, R ricomincia, Y superfici.</p>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
